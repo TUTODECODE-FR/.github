@@ -1,0 +1,60 @@
+# Push every public TUTODECODE repository from GitHub (the source) to its
+# read-only mirrors. A mirror whose token secret is not set is skipped.
+name: Mirrors
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mirrors
+  cancel-in-progress: false
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - repo: T2DECODE
+            framagit: tutodecode/T2DECODE
+          - repo: T2C-Phantom
+            framagit: tutodecode/T2C-Phantom
+          - repo: T2C-Phantom-relay
+            framagit: tutodecode/T2C-Phantom-relay
+          - repo: tdc-sdk
+            framagit: tutodecode/tdc-sdk
+          - repo: T2OS
+            framagit: tutodecode/T2OS
+          - repo: T2Wiki
+            framagit: tutodecode/T2Wiki
+            gitlab: tutodecode-org/t2wiki
+    steps:
+      - name: Clone from GitHub
+        run: git clone --quiet --bare "https://github.com/TUTODECODE-FR/${{ matrix.repo }}.git" src
+
+      - name: Push to Framagit
+        if: matrix.framagit != ''
+        env:
+          TOKEN: ${{ secrets.FRAMAGIT_TOKEN }}
+          TARGET: ${{ matrix.framagit }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "FRAMAGIT_TOKEN not set, skipped"; exit 0; fi
+          git -C src push --prune "https://oauth2:${TOKEN}@framagit.org/${TARGET}.git" \
+            "refs/heads/*:refs/heads/*" "refs/tags/*:refs/tags/*"
+
+      - name: Push to GitLab
+        if: matrix.gitlab != ''
+        env:
+          TOKEN: ${{ secrets.GITLAB_TOKEN }}
+          TARGET: ${{ matrix.gitlab }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "GITLAB_TOKEN not set, skipped"; exit 0; fi
+          git -C src push --prune "https://oauth2:${TOKEN}@gitlab.com/${TARGET}.git" \
+            "refs/heads/*:refs/heads/*" "refs/tags/*:refs/tags/*"
