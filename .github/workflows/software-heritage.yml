@@ -1,0 +1,28 @@
+# Ask Software Heritage to archive every public TUTODECODE repository.
+# Anonymous "Save code now" API, no secret needed.
+name: Software Heritage
+
+on:
+  schedule:
+    - cron: "41 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Request archive visits
+        run: |
+          status=0
+          for repo in T2DECODE T2C-Phantom T2C-Phantom-relay tdc-sdk T2OS T2Wiki; do
+            url="https://github.com/TUTODECODE-FR/${repo}/"
+            result=$(curl -fsS -X POST "https://archive.softwareheritage.org/api/1/origin/save/git/url/${url}" \
+              | python3 -c 'import json,sys; print(json.load(sys.stdin)["save_request_status"])') || result=error
+            echo "${repo}: ${result}"
+            [ "$result" = accepted ] || status=1
+          done
+          exit $status
