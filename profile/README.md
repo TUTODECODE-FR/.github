@@ -23,13 +23,13 @@
 | Projet | À quoi il sert | État | Licence |
 |---|---|---|---|
 | **[T2DECODE](https://github.com/TUTODECODE-FR/T2DECODE)** · [présentation](https://tutodecode.org/t2decode/) | Apprendre hors ligne : cours, simulateur réseau, terminal d'entraînement, outils, assistant local optionnel. Windows, macOS, Linux, Android. | Publié | GPL-3.0 |
-| **[TDC Studio](https://github.com/TUTODECODE-FR/tdc-sdk)** · [présentation](https://tutodecode.org/projets/tdc-studio/) | Écrire et signer des cours au format `.tdc`, puis les ouvrir dans T2DECODE. | Publié | GPL-3.0 |
+| **[TDC Studio](https://github.com/TUTODECODE-FR/tdc-sdk)** · [présentation](https://tutodecode.org/projets/tdc-studio/) | Écrire des cours au format `.tdc`, puis les ouvrir dans T2DECODE. | Publié | GPL-3.0 |
 | **[T2C Phantom](https://github.com/TUTODECODE-FR/T2C-Phantom)** · [présentation](https://tutodecode.org/projets/t2c-phantom/) | Réseau de pairs pseudonymes : sites signés, bénévoles audités. Avec son [relais](https://github.com/TUTODECODE-FR/T2C-Phantom-relay). | En test | AGPL-3.0 |
 | **[T2OS](https://github.com/TUTODECODE-FR/T2OS)** · [présentation](https://tutodecode.org/t2os/) | Système Debian de l'association pour les salles de TP réseaux, Linux et cybersécurité. | En test, aucune image publiée | — |
 | **[T2Wiki](https://github.com/TUTODECODE-FR/T2Wiki)** | Wiki pédagogique hors ligne : un article par logiciel, index des cours, fiches de notions. | En développement | GPL-3.0 |
 | **[homebrew-tap](https://github.com/TUTODECODE-FR/homebrew-tap)** | `brew install --cask tutodecode-fr/tap/t2decode` sur macOS. | Publié | — |
 
-**Comment ils s'articulent :** TDC Studio écrit et signe un cours → Ghost Link (module de T2DECODE) l'envoie aux postes de la salle par le réseau local → T2DECODE le fait suivre hors ligne. À terme, T2C Phantom diffusera les contenus signés sans serveur central, et T2OS réunira ces logiciels dans un système prêt pour le lab.
+**Comment ils s'articulent :** TDC Studio écrit un cours → Ghost Link (module de T2DECODE) le signe et l'envoie chiffré aux postes de la salle par le réseau local → T2DECODE le fait suivre hors ligne. À terme, T2C Phantom diffusera les contenus signés sans serveur central, et T2OS réunira ces logiciels dans un système prêt pour le lab.
 
 ## Principes
 
