@@ -1,4 +1,4 @@
-# Politique de sécurité — TUTODECODE
+# Politique de sécurité de TUTODECODE
 
 Cette politique s'applique à tous les projets de l'association TUTODECODE
 (T2DECODE, T2OS, TDC Studio, T2C Phantom, tdc-sdk, homebrew-tap…) et au site
