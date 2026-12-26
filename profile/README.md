@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://tutodecode.org"><img src="https://avatars.githubusercontent.com/u/268652181?s=200&v=4" width="112" height="112" alt="TUTODECODE"></a>
+<a href="https://tutodecode.org"><img src="https://raw.githubusercontent.com/TUTODECODE-FR/.github/main/profile/banniere.jpg" width="100%" alt="TUTODECODE : Des logiciels libres pour apprendre l'informatique"></a>
 
 <h1>TUTODECODE</h1>
 
